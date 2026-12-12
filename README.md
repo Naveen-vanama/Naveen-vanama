@@ -44,6 +44,30 @@ I'm a Python full-stack developer and MCA graduate (2025). I like the parts of a
 | Security | JWT and session authentication, role-based access control, CSRF protection |
 | Tools | Git, GitHub, Postman, VS Code |
 
+## How I build
+
+Roles live in the data model, so every view can ask a simple question. This is the user model from my [Learning Management System](https://github.com/Naveen-vanama/LMS-PORTAL):
+
+```python
+class CustomUser(AbstractUser):
+    """Extended user model with role support."""
+
+    class Role(models.TextChoices):
+        ADMIN = "admin", "Admin"
+        INSTRUCTOR = "instructor", "Instructor"
+        STUDENT = "student", "Student"
+
+    role = models.CharField(max_length=20, choices=Role.choices, default=Role.STUDENT)
+
+    @property
+    def is_instructor(self):
+        return self.role == self.Role.INSTRUCTOR
+
+    @property
+    def is_student(self):
+        return self.role == self.Role.STUDENT
+```
+
 ## Featured projects
 
 <table>
@@ -51,12 +75,13 @@ I'm a Python full-stack developer and MCA graduate (2025). I like the parts of a
     <td width="50%" valign="top">
       <a href="https://github.com/Naveen-vanama/LMS-PORTAL"><img src="assets/lms.png" alt="Learning Management System" width="100%"></a>
       <h3>Learning Management System</h3>
-      <p>A role-based platform where admins, instructors and students each get their own dashboard and only the actions their role allows.</p>
+      <p>A role-based platform with 14 Django apps, where admins, instructors and students each get their own dashboard and only the actions their role allows.</p>
       <ul>
-        <li>Course, batch and enrollment management</li>
-        <li>Attendance, learning resources and quizzes</li>
-        <li>Progress tracking and certificate generation</li>
-        <li>Analytics dashboards with authentication and authorization</li>
+        <li>AI study assistant: RAG with Gemini embeddings and FAISS search</li>
+        <li>AI-generated daily quizzes with streaks and badges</li>
+        <li>Live classes and notifications over WebSockets (Django Channels)</li>
+        <li>Razorpay payments, PDF receipts and QR-verified certificates</li>
+        <li>Courses, enrollment, attendance, assignments and analytics</li>
       </ul>
       <a href="https://github.com/Naveen-vanama/LMS-PORTAL"><b>View the code</b></a>
     </td>
